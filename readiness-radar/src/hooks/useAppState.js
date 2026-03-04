@@ -6,6 +6,7 @@ export function useAppState() {
   const [audiences, setAudiences] = useState([]);
   const [thresholds, setThresholds] = useState(DEFAULT_THRESHOLDS);
   const [claudeApiKey, setClaudeApiKey] = useState('');
+  const [openaiApiKey, setOpenaiApiKey] = useState('');
   const [activeTab, setActiveTab] = useState('setup');
 
   const updateDimension = useCallback((id, changes) => {
@@ -60,6 +61,7 @@ export function useAppState() {
     audiences, setAudiences,
     thresholds, setThresholds,
     claudeApiKey, setClaudeApiKey,
+    openaiApiKey, setOpenaiApiKey,
     activeTab, setActiveTab,
     updateDimension, addDimension, removeDimension,
     loadAudiences,

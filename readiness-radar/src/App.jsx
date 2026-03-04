@@ -11,6 +11,7 @@ export default function App() {
     audiences, addAudience, removeAudience, updateAudienceScore, updateAudienceLabel,
     thresholds, setThresholds,
     claudeApiKey, setClaudeApiKey,
+    openaiApiKey, setOpenaiApiKey,
     activeTab, setActiveTab,
     loadAudiences,
   } = state;
@@ -32,6 +33,8 @@ export default function App() {
             setThresholds={setThresholds}
             claudeApiKey={claudeApiKey}
             setClaudeApiKey={setClaudeApiKey}
+            openaiApiKey={openaiApiKey}
+            setOpenaiApiKey={setOpenaiApiKey}
             setActiveTab={setActiveTab}
             loadAudiences={loadAudiences}
           />
@@ -64,6 +67,7 @@ export default function App() {
             dimensions={dimensions}
             thresholds={thresholds}
             claudeApiKey={claudeApiKey}
+            openaiApiKey={openaiApiKey}
           />
         )}
       </main>

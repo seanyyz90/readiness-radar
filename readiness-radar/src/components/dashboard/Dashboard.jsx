@@ -4,7 +4,7 @@ import BarComparison from './BarComparison';
 import InsightsPanel from './InsightsPanel';
 import ExportButton from '../shared/ExportButton';
 
-export default function Dashboard({ audiences, dimensions, thresholds, claudeApiKey }) {
+export default function Dashboard({ audiences, dimensions, thresholds, claudeApiKey, openaiApiKey }) {
   if (audiences.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-24 text-center">
@@ -74,6 +74,7 @@ export default function Dashboard({ audiences, dimensions, thresholds, claudeApi
             dimensions={dimensions}
             thresholds={thresholds}
             claudeApiKey={claudeApiKey}
+            openaiApiKey={openaiApiKey}
           />
         </section>
       </div>

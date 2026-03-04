@@ -8,6 +8,7 @@ export default function SetupPage({
   dimensions, updateDimension, addDimension, removeDimension,
   thresholds, setThresholds,
   claudeApiKey, setClaudeApiKey,
+  openaiApiKey, setOpenaiApiKey,
   setActiveTab, loadAudiences,
 }) {
   const loadSample = () => {
@@ -53,7 +54,12 @@ export default function SetupPage({
 
       <ThresholdConfig thresholds={thresholds} setThresholds={setThresholds} />
 
-      <ApiKeyConfig apiKey={claudeApiKey} setApiKey={setClaudeApiKey} />
+      <ApiKeyConfig
+        apiKey={claudeApiKey}
+        setApiKey={setClaudeApiKey}
+        openaiApiKey={openaiApiKey}
+        setOpenaiApiKey={setOpenaiApiKey}
+      />
     </div>
   );
 }

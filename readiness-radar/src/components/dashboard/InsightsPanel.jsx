@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { generateInsights } from '../../utils/insightsEngine';
 import { fetchClaudeInsights } from '../../utils/claudeInsights';
+import { fetchOpenAIInsights } from '../../utils/openaiInsights';
 import RiskTag from '../shared/RiskTag';
 import ScoreBadge from '../shared/ScoreBadge';
 import { Sparkles, ChevronDown, ChevronUp, AlertCircle } from 'lucide-react';
 
-export default function InsightsPanel({ audiences, dimensions, thresholds, claudeApiKey }) {
+export default function InsightsPanel({ audiences, dimensions, thresholds, claudeApiKey, openaiApiKey }) {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
@@ -21,24 +22,41 @@ export default function InsightsPanel({ audiences, dimensions, thresholds, claud
           dimensions={dimensions}
           thresholds={thresholds}
           claudeApiKey={claudeApiKey}
+          openaiApiKey={openaiApiKey}
         />
       ))}
     </div>
   );
 }
 
-function AudienceInsightCard({ audience, dimensions, thresholds, claudeApiKey }) {
+function AudienceInsightCard({ audience, dimensions, thresholds, claudeApiKey, openaiApiKey }) {
   const insights = generateInsights(audience, dimensions, thresholds);
   const [expanded, setExpanded] = useState(true);
   const [aiText, setAiText] = useState('');
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState('');
 
+  // OpenAI takes priority if both keys are set
+  const hasAI = openaiApiKey || claudeApiKey;
+  const aiProvider = openaiApiKey ? 'ChatGPT' : 'Claude';
+  const aiColor = openaiApiKey ? 'text-emerald-600' : 'text-violet-600';
+  const aiButtonBg = openaiApiKey
+    ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700'
+    : 'bg-violet-50 hover:bg-violet-100 text-violet-600 hover:text-violet-700';
+  const aiCardBg = openaiApiKey
+    ? 'bg-emerald-50 border-emerald-100'
+    : 'bg-violet-50 border-violet-100';
+  const aiSpinnerColor = openaiApiKey
+    ? 'border-emerald-300 border-t-emerald-600'
+    : 'border-violet-300 border-t-violet-600';
+
   const handleAI = async () => {
     setAiLoading(true);
     setAiError('');
     try {
-      const text = await fetchClaudeInsights(audience, dimensions, thresholds, claudeApiKey);
+      const text = openaiApiKey
+        ? await fetchOpenAIInsights(audience, dimensions, thresholds, openaiApiKey)
+        : await fetchClaudeInsights(audience, dimensions, thresholds, claudeApiKey);
       setAiText(text);
     } catch (e) {
       setAiError(e.message);
@@ -142,21 +160,21 @@ function AudienceInsightCard({ audience, dimensions, thresholds, claudeApiKey })
           )}
 
           {/* AI enhancement */}
-          {claudeApiKey && (
+          {hasAI && (
             <div className="mt-4 pt-4 border-t border-slate-100">
               {!aiText && !aiLoading && (
                 <button
                   onClick={handleAI}
-                  className="flex items-center gap-2 text-xs font-medium text-violet-600 hover:text-violet-700 bg-violet-50 hover:bg-violet-100 px-3 py-1.5 rounded-lg transition-colors"
+                  className={`flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-lg transition-colors ${aiButtonBg}`}
                 >
                   <Sparkles size={12} />
-                  Generate AI narrative
+                  Generate AI narrative via {aiProvider}
                 </button>
               )}
               {aiLoading && (
                 <div className="flex items-center gap-2 text-xs text-slate-400">
-                  <div className="w-3 h-3 rounded-full border-2 border-violet-300 border-t-violet-600 animate-spin" />
-                  Generating AI insights…
+                  <div className={`w-3 h-3 rounded-full border-2 animate-spin ${aiSpinnerColor}`} />
+                  Generating AI insights via {aiProvider}…
                 </div>
               )}
               {aiError && (
@@ -166,14 +184,14 @@ function AudienceInsightCard({ audience, dimensions, thresholds, claudeApiKey })
                 </div>
               )}
               {aiText && (
-                <div className="bg-violet-50 rounded-lg px-4 py-3 text-sm text-slate-700 leading-relaxed border border-violet-100">
-                  <div className="flex items-center gap-1.5 mb-2 text-xs font-semibold text-violet-600">
-                    <Sparkles size={11} /> AI Narrative
+                <div className={`rounded-lg px-4 py-3 text-sm text-slate-700 leading-relaxed border ${aiCardBg}`}>
+                  <div className={`flex items-center gap-1.5 mb-2 text-xs font-semibold ${aiColor}`}>
+                    <Sparkles size={11} /> AI Narrative · {aiProvider}
                   </div>
                   <p className="whitespace-pre-wrap">{aiText}</p>
                   <button
                     onClick={handleAI}
-                    className="mt-2 text-xs text-violet-400 hover:text-violet-600 underline underline-offset-2"
+                    className={`mt-2 text-xs underline underline-offset-2 opacity-60 hover:opacity-100 ${aiColor}`}
                   >
                     Regenerate
                   </button>

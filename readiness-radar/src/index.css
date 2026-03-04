@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #4F46E5;
+  --color-primary-light: #6366F1;
+  --color-accent: #7C3AED;
+  --color-critical: #DC2626;
+  --color-warning: #D97706;
+  --color-safe: #059669;
+  --font-family-sans: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased;
+    margin: 0;
+    font-family: "Inter", system-ui, sans-serif;
+  }
+  * {
+    box-sizing: border-box;
+  }
+}
+
+/* Print styles for PDF export */
+@media print {
+  .no-print { display: none !important; }
+  .print-page-break { page-break-before: always; }
+}
